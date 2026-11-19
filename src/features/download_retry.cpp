@@ -41,7 +41,7 @@ namespace
     std::string Narrow(uint8_t* fstring)
     {
         auto data = *reinterpret_cast<const wchar_t**>(fstring);
-        return std::filesystem::path(data ? data : L"").string();
+        return fmt::format("{}", std::filesystem::path(data ? data : L""));
     }
 
     void Retry(uint8_t* connection, int packageIndex)
@@ -80,7 +80,7 @@ namespace
             auto package = *reinterpret_cast<uint8_t**>(*reinterpret_cast<uint8_t**>(connection + PackageMap) + PackageList) + packageIndex * PackageInfoSize;
 
             spdlog::warn("DownloadRetry: {} failed over {} (attempt {}): {}",
-                         Narrow(package), Narrow(entry + ClassName), tries + 1, std::filesystem::path(error).string());
+                         Narrow(package), Narrow(entry + ClassName), tries + 1, std::filesystem::path(error));
 
             if (*reinterpret_cast<void**>(entry) == *ppHTTPDownloadClass)
             {

@@ -57,5 +57,5 @@ FEATURE(Eax, LocalDirectSound)
     if (auto dsound = GetModuleHandleW(L"dsound.dll"))
         GetModuleFileNameW(dsound, path, MAX_PATH);
 
-    spdlog::info("LocalDirectSound: EAX DirectSound creation redirected, dsound.dll is {}", std::filesystem::path(path).string());
+    spdlog::info("LocalDirectSound: EAX DirectSound creation redirected, dsound.dll is {}", std::filesystem::path(path));
 }

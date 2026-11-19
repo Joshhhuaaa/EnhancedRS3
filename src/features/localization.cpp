@@ -34,7 +34,7 @@ namespace
         {
             logged = true;
             spdlog::info("Localization: no key names for language {}, leaving them to the game",
-                std::filesystem::path(GetLanguage()).string());
+                std::filesystem::path(GetLanguage()));
         }
 
         return nullptr;
